@@ -2,245 +2,332 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Общие сведения об информационных технологиях</title>
+    <title>Общие сведения об ИТ</title>
     <style>
+        :root {
+            --primary-blue: #0a4d8c;
+            --accent-cyan: #00d9ff;
+            --bg-gradient-start: #0f172a;
+            --bg-gradient-end: #1e3a5f;
+            --card-bg: rgba(255, 255, 255, 0.08);
+            --text-light: #e2e8f0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #ffffff 0%, #2c3e50 100%);
-            color: #333;
-            margin: 0;
-            padding: 0;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
         }
-        .container {
-            max-width: 1000px;
-            margin: 40px auto;
-            background: rgba(255, 255, 255, 0.95);
-            border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            overflow: hidden;
+
+        /* Эффект цифрового шума на фоне */
+        .noise-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.05;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="10" height="10" fill="%23fff" /></svg>');
         }
+
         header {
             text-align: center;
-            padding: 40px 20px;
-            background: linear-gradient(90deg, #f1c40f, #f39c12);
-            color: white;
+            padding: 60px 20px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle at center, rgba(0,217,255,0.15), transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
         }
         h1 {
-            margin: 0;
-            font-size: 2.5em;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
             letter-spacing: 2px;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #fbbf24, #fcd34d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
-        h2 {
-            font-size: 1.8em;
-            color: #2c3e50;
-            border-bottom: 3px solid #3498db;
-            display: inline-block;
-            padding-bottom: 5px;
-            margin-top: 40px;
+        .author {
+            font-size: 1.1rem;
+            opacity: 0.9;
         }
-        .slide {
-            padding: 30px 40px;
-            border-bottom: 1px solid #eee;
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
         }
-        .slide:last-child { border-bottom: none; }
-        .content {
+
+        .slide-container {
             display: flex;
             gap: 30px;
-            align-items: flex-start;
+            align-items: center;
+            margin-bottom: 60px;
+            padding: 30px;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transform: translateY(40px);
+            opacity: 0;
+            animation: slideInUp 0.8s forwards ease-out;
         }
-        .text-block {
+        .slide-container:nth-child(even) { flex-direction: row-reverse; }
+
+        @keyframes slideInUp {
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .slide-content {
             flex: 1;
-            line-height: 1.6;
         }
-        .text-block ul li {
-            margin-bottom: 10px;
+        h2 {
+            font-size: 1.8rem;
+            color: var(--accent-cyan);
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--accent-cyan);
+            display: inline-block;
+            padding-bottom: 5px;
         }
-        .image-block {
+        p {
+            line-height: 1.7;
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+        ul li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 20px;
+        }
+        ul li::before {
+            content: '▸';
+            color: var(--accent-cyan);
+            position: absolute;
+            left: 0;
+        }
+
+        .slide-image {
             flex: 1;
-            text-align: center;
+            aspect-ratio: 16 / 9;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
         }
-        .image-block img {
-            max-width: 100%;
-            height: auto;
-            border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        .slide-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.9) contrast(1.1);
         }
+
         footer {
             text-align: center;
-            padding: 20px;
-            font-size: 0.9em;
-            color: #777;
+            padding: 40px 20px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Тематический баннер внизу */
+        .tech-banner {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            text-align: center;
+            border-radius: 15px;
+            margin-top: 40px;
+        }
+        .tech-banner h3 {
+            color: #fff;
+            margin-bottom: 15px;
         }
     </style>
 </head>
 <body>
-<div class="container">
-    <header>
-        <h1>Общие сведения об информационных технологиях</h1>
-        <p>История, понятие и основные виды<br><strong>Работу выполнила ученица группы ПО-22 Шаяхметова Арина</strong></p>
-    </header>
+<div class="noise-layer"></div>
 
-    <div class="slide">
-        <h2>Что такое информационные технологии?</h2>
-        <div class="content">
-            <div class="text-block">
-                <p>ИТ – это совокупность методов и средств для сбора, обработки, хранения и передачи информации.</p>
-            </div>
-            <div class="image-block">
-                <img alt="Что такое ИТ" id="01a27491-ed44-7826-b1fc-75dd2edf944b">
-            </div>
+<header>
+    <h1>Общие сведения об информационных технологиях</h1>
+    <p class="author">Работу выполнила ученица группы ПО-22 Шаяхметова Арина</p>
+</header>
+
+<main>
+    <!-- Слайд 1 -->
+    <section class="slide-container">
+        <div class="slide-content">
+            <h2>Что такое информационные технологии?</h2>
+            <p>ИТ – это совокупность методов и средств для сбора, обработки, хранения и передачи информации.</p>
         </div>
-    </div>
-
-    <div class="slide">
-        <h2>История возникновения</h2>
-        <div class="content">
-            <div class="text-block">
-                <p>Информационные технологии начались с ручного счета, прошли через механические машины Бэббиджа и ЭНИАК, а сегодня представляют собой глобальную цифровую экосистему, объединяющую искусственный интеллект, интернет вещей и облачные вычисления.</p>
-            </div>
-            <div class="image-block">
-                <img alt="История возникновения" id="01a27491-f31b-7c7e-aa70-7d401af64467">
-            </div>
+        <div class="slide-image">
+            <img alt="Схема ИТ" id="01a27496-4408-775e-a2a3-ef7e2912e086">
         </div>
-    </div>
+    </section>
 
-    <div class="slide">
-        <h2>Развитие информационных технологий</h2>
-        <div class="content">
-            <div class="text-block">
-                <p>Развитие ИТ прошло путь от мейнфреймов 1950-х и создания транзисторов к персональным компьютерам 1980-х, глобальному интернету 1990-х, мобильным сетям 2000-х и современной эре искусственного интеллекта, нейросетей и квантовых вычислений.</p>
-            </div>
-            <div class="image-block">
-                <img alt="Развитие ИТ" id="01a27491-f67d-7cd7-acf6-f7492854b678">
-            </div>
+    <!-- Слайд 2 -->
+    <section class="slide-container">
+        <div class="slide-image">
+            <img alt="История развития" id="01a27496-4c01-74d2-b734-072f29b28e0c">
         </div>
-    </div>
-
-    <div class="slide">
-        <h2>Назначение ИТ</h2>
-        <div class="content">
-            <div class="text-block">
-                <p>Назначение ИТ — сбор, хранение и обработка данных для автоматизации процессов, мгновенной связи и анализа информации, помогая людям быстрее принимать точные решения и эффективно управлять любыми системами.</p>
-            </div>
-            <div class="image-block">
-                <img alt="Иконки назначения ИТ" style="width:150px;height:auto;" id="01a27492-0d86-7f1a-a09a-d2e5e21beb6d">
-            </div>
+        <div class="slide-content">
+            <h2>История возникновения</h2>
+            <p>От ручного счета и машин Бэббиджа до глобальной цифровой экосистемы, ИИ и облачных вычислений.</p>
         </div>
-    </div>
+    </section>
 
-    <div class="slide">
-        <h2>Виды информационных технологий</h2>
-        <div class="content">
-            <div class="text-block">
-                <p>Виды ИТ: аппаратные (железо), программные (ПО), сетевые (связь), системы и базы данных, облачные (дистанционные ресурсы), мультимедиа (графика, звук), а также технологии искусственного интеллекта и защиты информации.</p>
-            </div>
-            <div class="image-block">
-                <img alt="Виды ИТ" id="01a27492-11f9-7954-be20-be494601dee7">
-            </div>
+    <!-- Слайд 3 -->
+    <section class="slide-container">
+        <div class="slide-content">
+            <h2>Развитие информационных технологий</h2>
+            <ul>
+                <li>Мейнфреймы 1950-х и транзисторы</li>
+                <li>Персональные компьютеры 1980-х</li>
+                <li>Глобальный интернет 1990-х</li>
+                <li>Мобильные сети 2000-х</li>
+                <li>Эра искусственного интеллекта и квантовых вычислений</li>
+            </ul>
         </div>
-    </div>
-
-    <div class="slide">
-        <h2>Аппаратные технологии</h2>
-        <div class="content">
-            <div class="text-block">
-                <p>Физическая основа ИТ: компьютеры, серверы, смартфоны, сетевое оборудование, системы хранения данных и их комплектующие (процессоры, память, диски).</p>
-            </div>
-            <div class="image-block">
-                <img alt="Аппаратные технологии" id="01a27492-16db-7166-aff8-5be7bd399b7e">
-            </div>
+        <div class="slide-image">
+            <img alt="Таймлайн" id="01a27496-4e6c-7bad-b980-c5a0d5c73f70">
         </div>
-    </div>
+    </section>
 
-    <div class="slide">
-        <h2>Программные технологии</h2>
-        <div class="content">
-            <div class="text-block">
-                <p>Системное ПО (ОС), инструментальное (среды разработки) и прикладное (редакторы, браузеры). Управляют «железом», автоматизируют задачи и создают цифровую среду для работы пользователя.</p>
-            </div>
-            <div class="image-block">
-                <img alt="Программные технологии" id="01a27492-1e42-75b6-ba5d-0389d8211a19">
-            </div>
+    <!-- Слайд 4 -->
+    <section class="slide-container">
+        <div class="slide-image">
+            <img alt="Назначение ИТ" id="01a27496-55be-7bf3-a4fe-2c004e6e1552">
         </div>
-    </div>
-
-    <div class="slide">
-        <h2>Сетевые технологии</h2>
-        <div class="content">
-            <div class="text-block">
-                <p>Обеспечивают связь между устройствами. Включают проводные (Ethernet, оптоволокно) и беспроводные (Wi-Fi, 5G, Bluetooth) протоколы передачи данных, маршрутизаторы, коммутаторы и межсетевые экраны.</p>
-            </div>
-            <div class="image-block">
-                <img alt="Сетевые технологии" id="01a27492-2384-7595-9c59-c758223750f7">
-            </div>
+        <div class="slide-content">
+            <h2>Назначение ИТ</h2>
+            <p>Автоматизация процессов, мгновенная связь и анализ информации для принятия точных решений.</p>
         </div>
-    </div>
+    </section>
 
-    <div class="slide">
-        <h2>Информационные системы и базы данных</h2>
-        <div class="content">
-            <div class="text-block">
-                <p>Информационные системы собирают и обрабатывают данные для управления процессами. Базы данных надежно хранят эту информацию и обеспечивают к ней быстрый доступ.</p>
-            </div>
-            <div class="image-block">
-                <img alt="ИС и базы данных" id="01a27492-29b1-73ac-baa6-77c88aa9efcd">
-            </div>
+    <!-- Слайд 5 -->
+    <section class="slide-container">
+        <div class="slide-content">
+            <h2>Виды информационных технологий</h2>
+            <p>Аппаратные (железо), программные (ПО), сетевые, системы БД, облачные, мультимедиа, ИИ и кибербезопасность.</p>
         </div>
-    </div>
-
-    <div class="slide">
-        <h2>Обработка информации</h2>
-        <div class="content">
-            <div class="text-block">
-                <p>Преобразование исходных данных в полезную информацию. Осуществляется с помощью алгоритмов, вычислений, инструментов бизнес-аналитики (BI), систем искусственного интеллекта (ИИ) и машинного обучения.</p>
-            </div>
-            <div class="image-block">
-                <img alt="Обработка информации" id="01a27492-30e9-72b0-98f6-027fc0851247">
-            </div>
+        <div class="slide-image">
+            <img alt="Виды ИТ" id="01a27496-589f-73ee-915d-af375bb19423">
         </div>
-    </div>
+    </section>
 
-    <div class="slide">
-        <h2>Передача информации</h2>
-        <div class="content">
-            <div class="text-block">
-                <p>Процесс перемещения данных от источника к приемнику. Реализуется через локальные и глобальные сети, защищенные каналы связи (VPN), протоколы шифрования и потоковую передачу в реальном времени.</p>
-            </div>
-            <div class="image-block">
-                <img alt="Передача информации" id="01a27492-3331-73fb-8117-6e742bf60726">
-            </div>
+    <!-- Слайд 6 -->
+    <section class="slide-container">
+        <div class="slide-image">
+            <img alt="Железо" id="01a27496-5afc-7496-a852-5053a849f79d">
         </div>
-    </div>
-
-    <div class="slide">
-        <h2>Распространение информации</h2>
-        <div class="content">
-            <div class="text-block">
-                <p>Доставка обработанной информации конечному потребителю или широкой аудитории. Каналами служат веб-сайты, социальные сети, электронная почта, мессенджеры, облачные хранилища и публичные API.</p>
-            </div>
-            <div class="image-block">
-                <img alt="Распространение информации" id="01a27492-3954-7df0-b75b-9196833febf9">
-            </div>
+        <div class="slide-content">
+            <h2>Аппаратные технологии</h2>
+            <p>Физическая основа: компьютеры, серверы, смартфоны, процессоры, память и диски.</p>
         </div>
-    </div>
+    </section>
 
-    <div class="slide">
-        <h2>Значение ИТ в современном мире</h2>
-        <div class="content">
-            <div class="text-block">
-                <p>Основа цифровой экономики и глобального общения. ИТ автоматизируют труд, ускоряют принятие решений и объединяют людей, устройства и сервисы в единую мировую сеть.</p>
-            </div>
-            <div class="image-block">
-                <img alt="Значение ИТ" id="01a27492-3d89-7139-9331-a9c388802c82">
-            </div>
+    <!-- Слайд 7 -->
+    <section class="slide-container">
+        <div class="slide-content">
+            <h2>Программные технологии</h2>
+            <p>Системное, инструментальное и прикладное ПО. Управляют «железом» и создают цифровую среду пользователя.</p>
         </div>
-    </div>
+        <div class="slide-image">
+            <img alt="Программное обеспечение" id="01a27496-5ca3-719f-9183-a5940a7fd91c">
+        </div>
+    </section>
 
-    <div class="slide">
-        <h2>Вывод</h2>
-        <div class="content">
-            <div class="text-block">
-                <p>ИТ превратились из вспомогательного инструмента в фундаментальную среду обитания, где информация стала главным ресурсом, определяющим развитие общества, бизнеса и каждого человека.</p>
-            </div>
-            <div class="image-block">
-                
+    <!-- Слайд 8 -->
+    <section class="slide-container">
+        <div class="slide-image">
+            <img alt="Сети" id="01a27496-6161-71db-8c72-0e57f6960cc2">
+        </div>
+        <div class="slide-content">
+            <h2>Сетевые технологии</h2>
+            <p>Обеспечивают связь между устройствами через проводные (Ethernet) и беспроводные (Wi-Fi, 5G) протоколы.</p>
+        </div>
+    </section>
+
+    <!-- Слайд 9 -->
+    <section class="slide-container">
+        <div class="slide-content">
+            <h2>Информационные системы и базы данных</h2>
+            <p>Сбор и обработка данных для управления процессами. Надежное хранение и быстрый доступ к информации.</p>
+        </div>
+        <div class="slide-image">
+            <img alt="Базы данных" id="01a27496-638f-75e4-8e32-e0ca362579f8">
+        </div>
+    </section>
+
+    <!-- Слайд 10 -->
+    <section class="slide-container">
+        <div class="slide-image">
+            <img alt="Обработка данных" id="01a27496-6868-70cb-9c53-d0d4eacd7ce1">
+        </div>
+        <div class="slide-content">
+            <h2>Обработка информации</h2>
+            <p>Преобразование данных в полезную информацию с помощью алгоритмов, BI-систем и машинного обучения.</p>
+        </div>
+    </section>
+
+    <!-- Слайд 11 -->
+    <section class="slide-container">
+        <div class="slide-content">
+            <h2>Передача информации</h2>
+            <p>Перемещение данных от источника к приемнику через локальные и глобальные сети, защищенные каналы связи (VPN).</p>
+        </div>
+        <div class="slide-image">
+            <img alt="Передача информации" id="01a27496-6a9a-7277-a579-3a6865de636b">
+        </div>
+    </section>
+
+    <!-- Слайд 12 -->
+    <section class="slide-container">
+        <div class="slide-image">
+            <img alt="Распространение" id="01a27496-6eb6-7640-a83b-4d5313b9d48e">
+        </div>
+        <div class="slide-content">
+            <h2>Распространение информации</h2>
+            <p>Доставка информации через веб-сайты, соцсети, электронную почту, мессенджеры и облачные хранилища.</p>
+        </div>
+    </section>
+
+    <!-- Слайд 13 -->
+    <section class="slide-container">
+        <div class="slide-content">
+            <h2>Значение ИТ в современном мире</h2>
+            <p>Основа цифровой экономики. Автоматизируют труд, ускоряют принятие решений и объединяют мир в единую сеть.</p>
+        </div>
+        <div class="slide-image">
+            <img alt="Значение ИТ" id="01a27496-70e8-77d0-893d-a8953d5a9d0a">
+        </div>
+    </section>
+
+    <!-- Слайд 14 -->
+    <section class="slide-container">
+        <div class="slide-image">
+            <img alt="Заключение" id="01a27496-7939-79a9-b365-6e20e8a0e568">
+        </div>
+        <div class="slide-content">
+            <h2>Вывод</h2>
+            <p>ИТ стали фундаментальной средой обитания, где информация — главный ресурс развития общества и бизнеса.</p>
+        </div>
+    </section>
+
+    <div class="tech-banner">
+        <h3>Информационные технологии — фундамент современного мира</h3>
+        <p>От первых механических машин до нейросетей будущего.</p>
+    </div>
+</main>
+
+<footer>
+    Презентация по дисциплине «Информационные технологии»
+</footer>
+</body>
+</html>
