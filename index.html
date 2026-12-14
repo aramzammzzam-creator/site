@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Общие сведения об информационных технологиях</title>
+<style>
+/* =========================================================================
+1. ПАЛИТРА И ПЕРЕМЕННЫЕ В СТИЛЕ ПРЕЗЕНТАЦИИ
+========================================================================= */
+:root {
+--bg-deep: #050a14;
+--bg-navy: #091326;
+--bg-card: rgba(12, 23, 44, 0.78);
+--bg-card-solid: #0d1a33;
+--bg-card-hover: rgba(17, 33, 62, 0.88);
+--border-subtle: rgba(56, 189, 248, 0.18);
+--border-glow: rgba(0, 210, 255, 0.45);
+--cyan-main: #00d2ff;
+--cyan-soft: #38bdf8;
+--blue-accent: #2563eb;
+--indigo-glow: rgba(37, 99, 235, 0.22);
+--text-primary: #f1f5f9;
+--text-secondary: #cbd5e1;
+--text-muted: #94a3b8;
+--radius-lg: 22px;
+--radius-md: 14px;
+--radius-sm: 10px;
+--shadow-card: 0 18px 44px rgba(2, 6, 18, 0.65);
+--header-h: 64px;
+}
+
+*, *::before, *::after {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+html {
+scroll-behavior: smooth;
+scroll-padding-top: calc(var(--header-h) + 22px);
+}
+
+body {
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+background: radial-gradient(circle at 50% 18%, #0d1f3d 0%, #060d1c 52%, #030711 100%);
+background-color: var(--bg-deep);
+color: var(--text-primary);
+line-height: 1.68;
+overflow-x: hidden;
+min-height: 100vh;
+position: relative;
+}
+
+/* Фоновый холст с цифровой сетью узлов */
+#net-bg-canvas {
+position: fixed;
+inset: 0;
+width: 100%;
+height: 100%;
+z-index: 0;
+pointer-events: none;
+display: block;
+}
+
+.page-wrapper {
+position: relative;
+z-index: 1;
+}
+
+.container {
+width: 100%;
+max-width: 1120px;
+margin: 0 auto;
+padding: 0 20px;
+}
+
+/* =========================================================================
+2. ШАПКА НАВИГАЦИИ И ПОЛОСА ПРОГРЕССА ЧТЕНИЯ
+========================================================================= */
+.site-header {
+position: sticky;
+top: 0;
+z-index: 50;
+background: rgba(5, 10, 20, 0.84);
+backdrop-filter: blur(14px);
+-webkit-backdrop-filter: blur(14px);
+border-bottom: 1px solid var(--border-subtle);
+}
+
+.header-inner {
+min-height: var(--header-h);
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 16px;
+padding: 10px 0;
+flex-wrap: wrap;
+}
+
+.brand {
+display: inline-flex;
+align-items: center;
+gap: 10px;
+text-decoration: none;
+color: var(--text-primary);
+font-weight: 800;
+font-size: 16.5px;
+letter-spacing: -0.01em;
+}
+
+.brand-badge {
+width: 34px;
+height: 34px;
+border-radius: 10px;
+background: linear-gradient(135deg, var(--cyan-main), var(--blue-accent));
+color: #030711;
+font-weight: 900;
+font-size: 14px;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+box-shadow: 0 0 18px rgba(0, 210, 255, 0.35);
+flex-shrink: 0;
+}
+
+.nav-links {
+display: inline-flex;
+align-items: center;
+gap: 4px;
+background: rgba(15, 29, 56, 0.72);
+border: 1px solid var(--border-subtle);
+padding: 4px;
+border-radius: 999px;
+overflow-x: auto;
+max-width: 100%;
+}
+
+.nav-links a {
+text-decoration: none;
+color: var(--text-muted);
+font-size: 13px;
+font-weight: 600;
+padding: 6px 13px;
+border-radius: 999px;
+white-space: nowrap;
+transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-links a:hover {
+color: var(--text-primary);
+background: rgba(56, 189, 248, 0.16);
+}
+
+.progress-track {
+position: absolute;
+left: 0;
+right: 0;
+bottom: 0;
+height: 2.5px;
+background: rgba(56, 189, 248, 0.08);
+}
+
+.progress-fill {
+height: 100%;
+width: 0%;
+background: linear-gradient(90deg, var(--blue-accent), var(--cyan-main));
+box-shadow: 0 0 10px rgba(0, 210, 255, 0.6);
+transition: width 0.08s linear;
+}
+
+/* =========================================================================
+3. ПЕРВЫЙ ЭКРАН (HERO)
+========================================================================= */
+.hero {
+padding: 58px 0 46px;
+}
+
+.hero-grid {
+display: grid;
+grid-template-columns: 1.12fr 0.88fr;
+gap: 36px;
+align-items: center;
+}
+
+.hero-kicker {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+padding: 6px 14px;
+border-radius: 999px;
+background: rgba(0, 210, 255, 0.1);
+border: 1px solid rgba(0, 210, 255, 0.28);
+color: var(--cyan-soft);
+font-size: 12.5px;
+font-weight: 700;
+letter-spacing: 0.04em;
+text-transform: uppercase;
+margin-bottom: 18px;
+}
+
+.kicker-dot {
+width: 7px;
+height: 7px;
+border-radius: 50%;
+background: var(--cyan-main);
+box-shadow: 0 0 8px var(--cyan-main);
+}
+
+.hero-title {
+font-size: clamp(28px, 4.1vw, 46px);
+font-weight: 800;
+line-height: 1.16;
+letter-spacing: -0.02em;
+margin-bottom: 18px;
+background: linear-gradient(135deg, #ffffff 15%, #bae6fd 65%, #38bdf8 100%);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+}
+
+.hero-lead {
+font-size: 16.5px;
+color: var(--text-secondary);
+margin-bottom: 26px;
+max-width: 580px;
+}
+
+.hero-definition {
+background: var(--bg-card);
+border: 1px solid var(--border-glow);
+border-left: 4px solid var(--cyan-main);
+border-radius: var(--radius-md);
+padding: 18px 20px;
+margin-bottom: 28px;
+box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.hero-definition-label {
+font-size: 12px;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 0.05em;
+color: var(--cyan-soft);
+margin-bottom: 6px;
+}
+
+.hero-definition p {
+font-size: 15px;
+color: var(--text-primary);
+margin: 0;
+}
+
+.hero-actions {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 14px;
+}
+
+.btn-primary {
+display: inline-flex;
+align-items: center;
+gap: 9px;
+padding: 13px 26px;
+border-radius: 12px;
+background: linear-gradient(135deg, var(--cyan-main), var(--blue-accent));
+color: #030711;
+font-size: 15px;
+font-weight: 800;
+text-decoration: none;
+box-shadow: 0 10px 26px rgba(0, 210, 255, 0.28);
+transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.btn-primary:hover {
+transform: translateY(-2px);
+box-shadow: 0 14px 32px rgba(0, 210, 255, 0.42);
+}
+
+.hero-tags {
+display: flex;
+flex-wrap: wrap;
+gap: 8px;
+}
+
+.tag-pill {
+font-size: 12.5px;
+font-weight: 600;
+color: var(--text-secondary);
+background: rgba(15, 29, 56, 0.8);
+border: 1px solid var(--border-subtle);
+padding: 7px 13px;
+border-radius: 10px;
+}
+
+.hero-visual-card {
+background: var(--bg-card);
+border: 1px solid var(--border-subtle);
+border-radius: var(--radius-lg);
+padding: 20px;
+box-shadow: var(--shadow-card);
+backdrop-filter: blur(12px);
+}
+
+.hero-visual-card svg {
+width: 100%;
+height: auto;
+display: block;
+border-radius: 14px;
+}
+
+/* =========================================================================
+4. ОБЩИЕ СЕКЦИИ И КАРТОЧКИ
+========================================================================= */
+.section {
+padding: 42px 0;
+}
+
+.section-head {
+margin-bottom: 26px;
+}
+
+.section-eyebrow {
+display: inline-block;
+font-size: 12px;
+font-weight: 800;
+text-transform: uppercase;
+letter-spacing: 0.08em;
+color: var(--cyan-soft);
+margin-bottom: 6px;
+}
+
+.section-title {
+font-size: clamp(23px, 3.1vw, 32px);
+font-weight: 800;
+letter-spacing: -0.015em;
+color: var(--text-primary);
+margin-bottom: 8px;
+}
+
+.section-subtitle {
+font-size: 15.5px;
+color: var(--text-muted);
+max-width: 720px;
+}
+
+.glass-card {
+background: var(--bg-card);
+backdrop-filter: blur(12px);
+-webkit-backdrop-filter: blur(12px);
+border: 1px solid var(--border-subtle);
+border-radius: var(--radius-lg);
+padding: 30px;
+box-shadow: var(--shadow-card);
+transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.glass-card:hover {
+border-color: var(--border-glow);
+background: var(--bg-card-hover);
+}
+
+/* Плавное появление блоков при прокрутке */
+.reveal {
+opacity: 0;
+transform: translateY(20px);
+transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+opacity: 1;
+transform: translateY(0);
+}
+
+/* =========================================================================
+5. ИСТОРИЯ И ЭВОЛЮЦИЯ (СЛАЙДЫ 3 И 4)
+========================================================================= */
+.history-layout {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 24px;
+margin-bottom: 24px;
+}
+
+.history-card h3 {
+font-size: 19px;
+font-weight: 700;
+color: var(--cyan-soft);
+margin-bottom: 12px;
+}
+
+.history-card p {
+font-size: 15px;
+color: var(--text-secondary);
+margin-bottom: 16px;
+}
+
+.illustration-box {
+width: 100%;
+border-radius: var(--radius-md);
+overflow: hidden;
+border: 1px solid var(--border-subtle);
+background: #060d1c;
+}
+
+.illustration-box svg {
+width: 100%;
+height: auto;
+display: block;
+}
+
+.timeline-grid {
+display: grid;
+grid-template-columns: repeat(5, 1fr);
+gap: 14px;
+}
+
+.era-card {
+background: var(--bg-card);
+border: 1px solid var(--border-subtle);
+border-radius: var(--radius-md);
+padding: 18px 16px;
+position: relative;
+transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.era-card:hover {
+transform: translateY(-3px);
+border-color: var(--cyan-main);
+}
+
+.era-year {
+display: inline-block;
+font-size: 12.5px;
+font-weight: 800;
+color: #030711;
+background: var(--cyan-soft);
+padding: 3px 10px;
+border-radius: 999px;
+margin-bottom: 10px;
+}
+
+.era-title {
+font-size: 15px;
+font-weight: 700;
+color: var(--text-primary);
+margin-bottom: 6px;
+}
+
+.era-desc {
+font-size: 13px;
+color: var(--text-muted);
+line-height: 1.5;
+}
+
+/* =========================================================================
+6. НАЗНАЧЕНИЕ ИТ (СЛАЙД 5 — 4 СФЕРЫ)
+========================================================================= */
+.purpose-banner {
+display: grid;
+grid-template-columns: 1.15fr 0.85fr;
+gap: 28px;
+align-items: center;
+}
+
+.purpose-text p {
+font-size: 15.5px;
+color: var(--text-secondary);
+margin-bottom: 20px;
+}
+
+.pillars-grid {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 12px;
+}
+
+.pillar-item {
+background: rgba(8, 17, 34, 0.78);
+border: 1px solid var(--border-subtle);
+border-radius: 12px;
+padding: 14px 16px;
+display: flex;
+align-items: flex-start;
+gap: 12px;
+}
+
+.pillar-icon {
+width: 36px;
+height: 36px;
+border-radius: 10px;
+background: rgba(56, 189, 248, 0.14);
+border: 1px solid rgba(56, 189, 248, 0.3);
+color: var(--cyan-soft);
+display: inline-flex;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+}
+
+.pillar-item strong {
+display: block;
+font-size: 14px;
+color: var(--text-primary);
+margin-bottom: 2px;
+}
+
+.pillar-item span {
+font-size: 12.5px;
+color: var(--text-muted);
+line-height: 1.4;
+display: block;
+}
+
+/* =========================================================================
+7. ВИДЫ ИНФОРМАЦИОННЫХ ТЕХНОЛОГИЙ (СЛАЙДЫ 6–10)
+========================================================================= */
+.filter-bar {
+display: flex;
+flex-wrap: wrap;
+gap: 8px;
+margin-bottom: 22px;
+}
+
+.filter-btn {
+appearance: none;
+border: 1px solid var(--border-subtle);
+background: rgba(12, 23, 44, 0.82);
+color: var(--text-secondary);
+font-family: inherit;
+font-size: 13px;
+font-weight: 600;
+padding: 8px 15px;
+border-radius: 999px;
+cursor: pointer;
+transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+border-color: var(--cyan-soft);
+color: var(--text-primary);
+}
+
+.filter-btn.active {
+background: linear-gradient(135deg, var(--cyan-main), var(--blue-accent));
+border-color: transparent;
+color: #030711;
+font-weight: 700;
+}
+
+.types-grid {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 22px;
+}
+
+.type-card {
+background: var(--bg-card);
+border: 1px solid var(--border-subtle);
+border-radius: var(--radius-lg);
+padding: 26px;
+box-shadow: var(--shadow-card);
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+gap: 18px;
+transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.type-card:hover {
+transform: translateY(-3px);
+border-color: var(--border-glow);
+}
+
+.type-card.is-hidden {
+display: none;
+}
+
+.type-card-top {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 12px;
+margin-bottom: 10px;
+}
+
+.type-badge {
+font-size: 11.5px;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 0.05em;
+color: var(--cyan-soft);
+background: rgba(56, 189, 248, 0.12);
+border: 1px solid rgba(56, 189, 248, 0.25);
+padding: 4px 10px;
+border-radius: 7px;
+}
+
+.type-card h3 {
+font-size: 20px;
+font-weight: 700;
+color: var(--text-primary);
+margin-bottom: 10px;
+}
+
+.type-card p {
+font-size: 14.5px;
+color: var(--text-secondary);
+margin-bottom: 14px;
+}
+
+.chip-list {
+display: flex;
+flex-wrap: wrap;
+gap: 7px;
+}
+
+.spec-chip {
+font-size: 12px;
+font-weight: 600;
+color: #bae6fd;
+background: rgba(37, 99, 235, 0.18);
+border: 1px solid rgba(56, 189, 248, 0.22);
+padding: 4px 10px;
+border-radius: 7px;
+}
+
+/* Дополнительные направления из 6-го слайда */
+.extra-types {
+margin-top: 22px;
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 16px;
+}
+
+.mini-type-card {
+background: rgba(10, 20, 38, 0.8);
+border: 1px solid var(--border-subtle);
+border-radius: var(--radius-md);
+padding: 20px;
+}
+
+.mini-type-card h4 {
+font-size: 16px;
+font-weight: 700;
+color: var(--cyan-soft);
+margin-bottom: 6px;
+}
+
+.mini-type-card p {
+font-size: 13.5px;
+color: var(--text-muted);
+}
+
+/* =========================================================================
+8. ЭТАПЫ РАБОТЫ С ИНФОРМАЦИЕЙ (СЛАЙДЫ 11–13)
+========================================================================= */
+.stages-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 22px;
+}
+
+.stage-card {
+background: var(--bg-card);
+border: 1px solid var(--border-subtle);
+border-radius: var(--radius-lg);
+padding: 26px;
+box-shadow: var(--shadow-card);
+display: flex;
+flex-direction: column;
+gap: 16px;
+transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.stage-card:hover {
+transform: translateY(-3px);
+border-color: var(--border-glow);
+}
+
+.stage-num {
+width: 34px;
+height: 34px;
+border-radius: 10px;
+background: rgba(0, 210, 255, 0.14);
+border: 1px solid rgba(0, 210, 255, 0.35);
+color: var(--cyan-main);
+font-weight: 800;
+font-size: 14px;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+}
+
+.stage-card h3 {
+font-size: 19px;
+font-weight: 700;
+color: var(--text-primary);
+}
+
+.stage-card p {
+font-size: 14.5px;
+color: var(--text-secondary);
+}
+
+/* =========================================================================
+9. ЗНАЧЕНИЕ И ВЫВОД (СЛАЙДЫ 14 И 15)
+========================================================================= */
+.summary-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 24px;
+}
+
+.summary-card {
+background: linear-gradient(145deg, rgba(14, 28, 54, 0.9), rgba(8, 17, 34, 0.92));
+border: 1px solid var(--border-glow);
+border-radius: var(--radius-lg);
+padding: 32px;
+box-shadow: var(--shadow-card);
+}
+
+.summary-card h3 {
+font-size: 22px;
+font-weight: 800;
+color: var(--cyan-soft);
+margin-bottom: 12px;
+}
+
+.summary-card p {
+font-size: 15.5px;
+color: var(--text-secondary);
+margin-bottom: 18px;
+}
+
+.summary-points {
+list-style: none;
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+
+.summary-points li {
+position: relative;
+padding-left: 22px;
+font-size: 14.5px;
+color: var(--text-primary);
+}
+
+.summary-points li::before {
+content: "";
+position: absolute;
+left: 0;
+top: 9px;
+width: 8px;
+height: 8px;
+border-radius: 50%;
+background: var(--cyan-main);
+box-shadow: 0 0 8px var(--cyan-main);
+}
+
+/* =========================================================================
+10. ПОДВАЛ СТРАНИЦЫ (БЕЗ АВТОРОВ)
+========================================================================= */
+.site-footer {
+margin-top: 40px;
+border-top: 1px solid var(--border-subtle);
+background: rgba(4, 8, 18, 0.88);
+padding: 24px 0;
+}
+
+.footer-inner {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 14px;
+flex-wrap: wrap;
+font-size: 13.5px;
+color: var(--text-muted);
+}
+
+.back-top {
+text-decoration: none;
+color: var(--cyan-soft);
+font-weight: 700;
+padding: 7px 14px;
+border-radius: 9px;
+background: rgba(56, 189, 248, 0.1);
+border: 1px solid rgba(56, 189, 248, 0.25);
+transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.back-top:hover {
+background: rgba(56, 189, 248, 0.2);
+transform: translateY(-2px);
+}
+
+/* =========================================================================
+11. АДАПТИВНОСТЬ ДЛЯ ТЕЛЕФОНОВ И ПЛАНШЕТОВ
+========================================================================= */
+@media (max-width: 960px) {
+.hero-grid,
+.history-layout,
+.purpose-banner,
+.types-grid,
+.summary-grid {
+grid-template-columns: 1fr;
+}
+
+.timeline-grid {
+grid-template-columns: repeat(2, 1fr);
+}
+
+.stages-grid,
+.extra-types {
+grid-template-columns: 1fr;
+}
+}
+
+@media (max-width: 600px) {
+.hero {
+padding: 32px 0 28px;
+}
+
+.glass-card,
+.type-card,
+.stage-card,
+.summary-card {
+padding: 22px 18px;
+}
+
+.timeline-grid,
+.pillars-grid {
+grid-template-columns: 1fr;
+}
+}
+</style>
+</head>
+<body id="top">
+
+<!-- Живой цифровой фон с узлами сети -->
+<canvas id="net-bg-canvas" aria-hidden="true"></canvas>
+
+<div class="page-wrapper">
+<!-- =======================================================================
+ШАПКА САЙТА
+======================================================================= -->
+<header class="site-header">
+<div class="container">
+<div class="header-inner">
+<a href="#top" class="brand">
+<span class="brand-badge">IT</span>
+<span>Информационные технологии</span>
+</a>
+
+<nav class="nav-links" aria-label="Разделы страницы">
+<a href="#concept">Понятие</a>
+<a href="#history">История</a>
+<a href="#purpose">Назначение</a>
+<a href="#types">Виды ИТ</a>
+<a href="#processes">Процессы</a>
+<a href="#conclusion">Вывод</a>
+</nav>
+</div>
+</div>
+<div class="progress-track" aria-hidden="true">
+<div class="progress-fill" id="progressBar"></div>
+</div>
+</header>
+
+<main class="container">
+
+<!-- =====================================================================
+1. ВВОДНЫЙ ЭКРАН И ОПРЕДЕЛЕНИЕ (СЛАЙДЫ 1 И 2)
+===================================================================== -->
+<section class="hero" id="concept">
+<div class="hero-grid">
+<div>
+<div class="hero-kicker">
+<span class="kicker-dot" aria-hidden="true"></span>
+<span>История, понятие и основные виды</span>
+</div>
+<h1 class="hero-title">Общие сведения об информационных технологиях</h1>
+<p class="hero-lead">
+Краткий и наглядный обзор того, как возникли информационные технологии, из каких ключевых направлений они состоят и как обеспечивают работу современного цифрового мира.
+</p>
+
+<div class="hero-definition">
+<div class="hero-definition-label">Что такое информационные технологии?</div>
+<p>
+<strong>ИТ</strong> — это совокупность методов и средств для <strong>сбора, обработки, хранения и передачи информации</strong>.
+</p>
+</div>
+
+<div class="hero-actions">
+<a href="#history" class="btn-primary">Изучить материал ↓</a>
+<div class="hero-tags">
+<span class="tag-pill">Сбор данных</span>
+<span class="tag-pill">Обработка</span>
+<span class="tag-pill">Хранение</span>
+<span class="tag-pill">Передача</span>
+</div>
+</div>
+</div>
+
+<div class="hero-visual-card">
+<!-- Векторная цифровая иллюстрация рабочего места и потоков данных -->
+<svg viewBox="0 0 520 380" role="img" aria-label="Цифровые потоки данных и компьютерная система">
+<defs>
+<radialGradient id="hGlow" cx="50%" cy="50%" r="50%">
+<stop offset="0%" stop-color="#00d2ff" stop-opacity="0.32" />
+<stop offset="100%" stop-color="#050a14" stop-opacity="0" />
+</radialGradient>
+<linearGradient id="screenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" stop-color="#0f294a" />
+<stop offset="100%" stop-color="#061224" />
+</linearGradient>
+<linearGradient id="beamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+<stop offset="0%" stop-color="#00d2ff" stop-opacity="0.05" />
+<stop offset="50%" stop-color="#38bdf8" stop-opacity="0.65" />
+<stop offset="100%" stop-color="#00d2ff" stop-opacity="0.95" />
+</linearGradient>
+</defs>
+<rect width="520" height="380" rx="14" fill="#050b18" />
+<circle cx="290" cy="180" r="175" fill="url(#hGlow)" />
+
+<!-- Сетка на фоне -->
+<g stroke="#38bdf8" stroke-opacity="0.08" stroke-width="1">
+<line x1="0" y1="76" x2="520" y2="76" />
+<line x1="0" y1="152" x2="520" y2="152" />
+<line x1="0" y1="228" x2="520" y2="228" />
+<line x1="0" y1="304" x2="520" y2="304" />
+<line x1="104" y1="0" x2="104" y2="380" />
+<line x1="208" y1="0" x2="208" y2="380" />
+<line x1="312" y1="0" x2="312" y2="380" />
+<line x1="416" y1="0" x2="416" y2="380" />
+</g>
+
+<!-- Потоки битов и информационных блоков к монитору -->
+<g stroke="url(#beamGrad)" stroke-width="2" fill="none">
+<path d="M45 110 C130 110, 175 135, 255 135" />
+<path d="M30 165 C120 165, 170 165, 255 165" />
+<path d="M55 220 C140 220, 180 195, 255 195" />
+<path d="M85 265 C155 265, 195 220, 255 220" />
+</g>
+
+<!-- Светящиеся узлы данных -->
+<g fill="#00d2ff">
+<rect x="44" y="101" width="18" height="18" rx="4" fill-opacity="0.25" stroke="#00d2ff" />
+<rect x="96" y="156" width="22" height="18" rx="4" fill-opacity="0.3" stroke="#38bdf8" />
+<rect x="64" y="211" width="16" height="16" rx="4" fill-opacity="0.25" stroke="#00d2ff" />
+<circle cx="145" cy="122" r="4" />
+<circle cx="172" cy="165" r="5" />
+<circle cx="152" cy="206" r="4" />
+<circle cx="198" cy="142" r="3.5" />
+</g>
+
+<!-- Монитор -->
+<rect x="255" y="84" width="215" height="156" rx="14" fill="url(#screenGrad)" stroke="#38bdf8" stroke-width="2.5" />
+<rect x="269" y="98" width="187" height="122" rx="8" fill="#081830" />
+
+<!-- Интерфейс на экране -->
+<rect x="283" y="112" width="74" height="10" rx="5" fill="#00d2ff" fill-opacity="0.85" />
+<rect x="283" y="130" width="118" height="7" rx="3.5" fill="#38bdf8" fill-opacity="0.35" />
+<rect x="283" y="144" width="96" height="7" rx="3.5" fill="#38bdf8" fill-opacity="0.25" />
+
+<!-- Мини-график внутри экрана -->
+<rect x="285" y="182" width="14" height="24" rx="3" fill="#2563eb" />
+<rect x="307" y="170" width="14" height="36" rx="3" fill="#0284c7" />
+<rect x="329" y="158" width="14" height="48" rx="3" fill="#00d2ff" />
+<rect x="351" y="166" width="14" height="40" rx="3" fill="#38bdf8" />
+<circle cx="412" cy="168" r="26" fill="none" stroke="#00d2ff" stroke-width="4" stroke-dasharray="115 48" />
+
+<!-- Подставка и поверхность стола -->
+<path d="M348 240 L378 240 L388 286 L338 286 Z" fill="#1e3a5f" />
+<rect x="306" y="284" width="114" height="8" rx="4" fill="#38bdf8" fill-opacity="0.65" />
+<line x1="40" y1="293" x2="480" y2="293" stroke="#38bdf8" stroke-opacity="0.28" stroke-width="2" />
+
+<!-- Клавиатура и мышь -->
+<rect x="130" y="276" width="128" height="10" rx="4" fill="#162d50" stroke="#38bdf8" stroke-opacity="0.45" />
+<rect x="272" y="278" width="26" height="8" rx="4" fill="#00d2ff" fill-opacity="0.7" />
+</svg>
+</div>
+</div>
+</section>
+
+<!-- =====================================================================
+2. ИСТОРИЯ И ЭВОЛЮЦИЯ ИТ (СЛАЙДЫ 3 И 4)
+===================================================================== -->
+<section class="section reveal" id="history">
+<div class="section-head">
+<span class="section-eyebrow">Путь развития</span>
+<h2 class="section-title">История возникновения и эволюция ИТ</h2>
+<p class="section-subtitle">
+От простейших инструментов ручного счёта до глобальных нейросетей и квантовых вычислений.
+</p>
+</div>
+
+<div class="history-layout">
+<div class="glass-card history-card">
+<h3>От счётов до цифровой экосистемы</h3>
+<p>
+Информационные технологии начались с <strong>ручного счёта</strong>, прошли через <strong>механические машины Бэббиджа</strong> и первые электронные вычислители вроде <strong>ЭНИАК</strong>, а сегодня представляют собой глобальную цифровую экосистему, объединяющую искусственный интеллект, интернет вещей и облачные вычисления.
+</p>
+<div class="illustration-box">
+<!-- Иллюстрация перехода от механики к цифровому коду (Слайд 3) -->
+<svg viewBox="0 0 480 200" role="img" aria-label="От механических шестерёнок к цифровому потоку данных">
+<rect width="480" height="200" fill="#071122" />
+<!-- Шестерёнки (механическая эпоха) -->
+<g stroke="#f59e0b" stroke-width="2.5" fill="rgba(245, 158, 11, 0.12)">
+<circle cx="95" cy="105" r="38" />
+<circle cx="95" cy="105" r="14" />
+<circle cx="155" cy="72" r="24" />
+<circle cx="155" cy="72" r="8" />
+</g>
+<!-- Переходный луч -->
+<polygon points="182,78 305,46 305,154 182,122" fill="rgba(0, 210, 255, 0.14)" />
+<line x1="180" y1="100" x2="305" y2="100" stroke="#00d2ff" stroke-width="2" stroke-dasharray="6 5" />
+<!-- Цифровая голограмма (современная эпоха) -->
+<rect x="305" y="44" width="135" height="112" rx="12" fill="rgba(14, 34, 68, 0.9)" stroke="#00d2ff" stroke-width="2" />
+<text x="322" y="74" fill="#38bdf8" font-family="monospace" font-size="13">01001001 01010100</text>
+<text x="322" y="96" fill="#00d2ff" font-family="monospace" font-size="13">AI · IoT · CLOUD</text>
+<text x="322" y="118" fill="#94a3b8" font-family="monospace" font-size="12">10110100 11001010</text>
+<rect x="322" y="130" width="96" height="8" rx="4" fill="#00d2ff" fill-opacity="0.7" />
+</svg>
+</div>
+</div>
+
+<div class="glass-card history-card">
+<h3>Ключевые технологические скачки</h3>
+<p>
+Развитие информационных технологий прошло путь от громоздких <strong>мейнфреймов 1950-х</strong> и создания транзисторов к <strong>персональным компьютерам 1980-х</strong>, глобальному <strong>интернету 1990-х</strong>, <strong>мобильным сетям 2000-х</strong> и современной эре искусственного интеллекта, нейросетей и квантовых вычислений.
+</p>
+<div class="illustration-box">
+<!-- Иллюстрация искусственного интеллекта и нейронных связей (Слайд 4) -->
+<svg viewBox="0 0 480 200" role="img" aria-label="Цифровой интеллект и нейронные сети">
+<rect width="480" height="200" fill="#071122" />
+<g stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.5">
+<line x1="90" y1="55" x2="210" y2="45" />
+<line x1="90" y1="55" x2="210" y2="100" />
+<line x1="90" y1="145" x2="210" y2="100" />
+<line x1="90" y1="145" x2="210" y2="155" />
+<line x1="210" y1="45" x2="345" y2="75" />
+<line x1="210" y1="100" x2="345" y2="75" />
+<line x1="210" y1="100" x2="345" y2="130" />
+<line x1="210" y1="155" x2="345" y2="130" />
+</g>
+<g fill="#00d2ff">
+<circle cx="90" cy="55" r="7" />
+<circle cx="90" cy="145" r="7" />
+<circle cx="210" cy="45" r="8" />
+<circle cx="210" cy="100" r="10" />
+<circle cx="210" cy="155" r="8" />
+<circle cx="345" cy="75" r="9" />
+<circle cx="345" cy="130" r="9" />
+</g>
+<rect x="372" y="72" width="76" height="56" rx="10" fill="rgba(0, 210, 255, 0.14)" stroke="#00d2ff" stroke-width="1.8" />
+<text x="410" y="105" fill="#f1f5f9" font-family="sans-serif" font-weight="800" font-size="16" text-anchor="middle">AI / ИИ</text>
+</svg>
+</div>
+</div>
+</div>
+
+<!-- Хронология 5 эпох (Слайд 4) -->
+<div class="timeline-grid">
+<div class="era-card">
+<span class="era-year">1950-е</span>
+<div class="era-title">Мейнфреймы и транзисторы</div>
+<div class="era-desc">Переход от ламповых машин к полупроводникам и первым вычислительным центрам.</div>
+</div>
+<div class="era-card">
+<span class="era-year">1980-е</span>
+<div class="era-title">Персональные компьютеры</div>
+<div class="era-desc">Компьютеры становятся компактными и появляются в офисах, школах и домах.</div>
+</div>
+<div class="era-card">
+<span class="era-year">1990-е</span>
+<div class="era-title">Глобальный интернет</div>
+<div class="era-desc">Развитие Всемирной паутины (WWW), электронной почты и массового обмена информацией.</div>
+</div>
+<div class="era-card">
+<span class="era-year">2000-е</span>
+<div class="era-title">Мобильные сети</div>
+<div class="era-desc">Смартфоны, беспроводной доступ в сеть и цифровые сервисы в любой точке мира.</div>
+</div>
+<div class="era-card">
+<span class="era-year">Сегодня</span>
+<div class="era-title">ИИ и квантовые вычисления</div>
+<div class="era-desc">Нейросети, облачные платформы, большие данные и вычисления нового поколения.</div>
+</div>
+</div>
+</section>
+
+<!-- =====================================================================
+3. НАЗНАЧЕНИЕ ИТ (СЛАЙД 5)
+===================================================================== -->
+<section class="section reveal" id="purpose">
+<div class="glass-card">
+<div class="purpose-banner">
+<div class="purpose-text">
+<span class="section-eyebrow">Зачем нужны ИТ</span>
+<h2 class="section-title">Назначение информационных технологий</h2>
+<p>
+Назначение ИТ — <strong>сбор, хранение и обработка данных</strong> для автоматизации процессов, мгновенной связи и анализа информации, помогая людям быстрее принимать точные решения и эффективно управлять любыми системами.
+</p>
+
+<div class="pillars-grid">
+<div class="pillar-item">
+<span class="pillar-icon" aria-hidden="true">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M22 10L12 5 2 10l10 5 10-5z" />
+<path d="M6 12v5c3 3 9 3 12 0v-5" />
+</svg>
+</span>
+<div>
+<strong>Образование и наука</strong>
+<span>Доступ к знаниям, моделирование и исследования</span>
+</div>
+</div>
+
+<div class="pillar-item">
+<span class="pillar-icon" aria-hidden="true">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<rect x="2" y="7" width="20" height="14" rx="2" />
+<path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+</svg>
+</span>
+<div>
+<strong>Бизнес и управление</strong>
+<span>Точные решения на основе аналитики данных</span>
+</div>
+</div>
+
+<div class="pillar-item">
+<span class="pillar-icon" aria-hidden="true">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<circle cx="12" cy="12" r="10" />
+<line x1="2" y1="12" x2="22" y2="12" />
+<path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+</svg>
+</span>
+<div>
+<strong>Мгновенная связь</strong>
+<span>Объединение людей и сервисов по всему миру</span>
+</div>
+</div>
+
+<div class="pillar-item">
+<span class="pillar-icon" aria-hidden="true">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<circle cx="12" cy="12" r="3" />
+<path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+</svg>
+</span>
+<div>
+<strong>Автоматизация</strong>
+<span>Ускорение рутинных операций и управление системами</span>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Визуал облачной инфраструктуры и серверов (Слайд 6) -->
+<div class="illustration-box">
+<svg viewBox="0 0 420 320" role="img" aria-label="Облачные вычисления и серверная инфраструктура">
+<rect width="420" height="320" fill="#060f20" />
+<!-- Облако -->
+<path d="M145 130 h115 a32 32 0 0 0 4-63 a44 44 0 0 0-84-12 a36 36 0 0 0-35 75 z" fill="rgba(56, 189, 248, 0.16)" stroke="#00d2ff" stroke-width="2.2" />
+<text x="205" y="106" fill="#e0f2fe" font-family="sans-serif" font-weight="700" font-size="14" text-anchor="middle">CLOUD / ОБЛАКО</text>
+
+<!-- Соединительные линии -->
+<line x1="165" y1="130" x2="105" y2="195" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="5 4" />
+<line x1="245" y1="130" x2="305" y2="195" stroke="#00d2ff" stroke-width="1.8" stroke-dasharray="5 4" />
+
+<!-- Клиентский ПК слева -->
+<rect x="45" y="195" width="120" height="76" rx="10" fill="#0d1f3d" stroke="#38bdf8" stroke-width="2" />
+<rect x="57" y="207" width="96" height="50" rx="5" fill="#071326" />
+<rect x="85" y="271" width="40" height="8" rx="3" fill="#38bdf8" />
+
+<!-- Серверные стойки справа -->
+<rect x="255" y="175" width="54" height="108" rx="8" fill="#0d1f3d" stroke="#00d2ff" stroke-width="2" />
+<rect x="319" y="160" width="54" height="123" rx="8" fill="#0d1f3d" stroke="#38bdf8" stroke-width="2" />
+<g fill="#00d2ff">
+<circle cx="270" cy="195" r="3" /><circle cx="270" cy="215" r="3" /><circle cx="270" cy="235" r="3" />
+<circle cx="334" cy="182" r="3" /><circle cx="334" cy="202" r="3" /><circle cx="334" cy="222" r="3" />
+</g>
+</svg>
+</div>
+</div>
+</div>
+</section>
+
+<!-- =====================================================================
+4. ВИДЫ ИНФОРМАЦИОННЫХ ТЕХНОЛОГИЙ (СЛАЙДЫ 6–10)
+===================================================================== -->
+<section class="section reveal" id="types">
+<div class="section-head">
+<span class="section-eyebrow">Классификация</span>
+<h2 class="section-title">Основные виды информационных технологий</h2>
+<p class="section-subtitle">
+Современные ИТ делятся на аппаратные, программные, сетевые, системы баз данных, а также облачные технологии, мультимедиа, ИИ и защиту информации.
+</p>
+</div>
+
+<!-- Интерактивный фильтр по видам -->
+<div class="filter-bar" role="tablist" aria-label="Фильтр видов ИТ">
+<button type="button" class="filter-btn active" data-filter="all">Все направления</button>
+<button type="button" class="filter-btn" data-filter="hardware">Аппаратные</button>
+<button type="button" class="filter-btn" data-filter="software">Программные</button>
+<button type="button" class="filter-btn" data-filter="network">Сетевые</button>
+<button type="button" class="filter-btn" data-filter="database">Системы и БД</button>
+</div>
+
+<div class="types-grid" id="typesGrid">
+<!-- 1. Аппаратные технологии (Слайд 7) -->
+<article class="type-card" data-category="hardware">
+<div>
+<div class="type-card-top">
+<span class="type-badge">Hardware · Железо</span>
+</div>
+<h3>Аппаратные технологии</h3>
+<p>
+Физическая основа ИТ: компьютеры, серверы, смартфоны, сетевое оборудование, системы хранения данных и их комплектующие (процессоры, память, диски).
+</p>
+<div class="chip-list">
+<span class="spec-chip">Процессоры (CPU/GPU)</span>
+<span class="spec-chip">Оперативная память</span>
+<span class="spec-chip">Серверы и СХД</span>
+<span class="spec-chip">ПК и смартфоны</span>
+</div>
+</div>
+<div class="illustration-box">
+<svg viewBox="0 0 460 175" role="img" aria-label="Аппаратные технологии: монитор и системный блок">
+<rect width="460" height="175" fill="#060e1f" />
+<!-- Монитор -->
+<rect x="75" y="28" width="180" height="106" rx="10" fill="#0d1f3d" stroke="#38bdf8" stroke-width="2" />
+<rect x="87" y="38" width="156" height="84" rx="5" fill="#08152b" />
+<rect x="100" y="52" width="75" height="8" rx="4" fill="#00d2ff" fill-opacity="0.7" />
+<rect x="100" y="68" width="120" height="6" rx="3" fill="#38bdf8" fill-opacity="0.3" />
+<rect x="100" y="82" width="95" height="6" rx="3" fill="#38bdf8" fill-opacity="0.25" />
+<rect x="148" y="134" width="34" height="14" fill="#1e3a5f" />
+<rect x="128" y="146" width="74" height="6" rx="3" fill="#38bdf8" />
+<!-- Системный блок -->
+<rect x="285" y="24" width="88" height="128" rx="10" fill="#0f2344" stroke="#00d2ff" stroke-width="2" />
+<circle cx="329" cy="64" r="22" fill="none" stroke="#00d2ff" stroke-width="3" stroke-dasharray="18 8" />
+<circle cx="329" cy="64" r="7" fill="#38bdf8" />
+<line x1="358" y1="36" x2="358" y2="140" stroke="#00d2ff" stroke-width="2.5" />
+<line x1="40" y1="153" x2="420" y2="153" stroke="#38bdf8" stroke-opacity="0.25" stroke-width="2" />
+</svg>
+</div>
+</article>
+
+<!-- 2. Программные технологии (Слайд 8) -->
+<article class="type-card" data-category="software">
+<div>
+<div class="type-card-top">
+<span class="type-badge">Software · ПО</span>
+</div>
+<h3>Программные технологии</h3>
+<p>
+Системное ПО (ОС), инструментальное (среды разработки) и прикладное (редакторы, браузеры). Они управляют «железом», автоматизируют задачи и создают цифровую среду для работы пользователя.
+</p>
+<div class="chip-list">
+<span class="spec-chip">Системное ПО (ОС)</span>
+<span class="spec-chip">Инструментальное (IDE)</span>
+<span class="spec-chip">Прикладное ПО</span>
+<span class="spec-chip">Браузеры и редакторы</span>
+</div>
+</div>
+<div class="illustration-box">
+<svg viewBox="0 0 460 175" role="img" aria-label="Программные технологии: операционная система и приложения">
+<rect width="460" height="175" fill="#060e1f" />
+<!-- Центральный логотип-окно ОС -->
+<g fill="#00d2ff">
+<rect x="206" y="24" width="21" height="21" rx="4" />
+<rect x="232" y="24" width="21" height="21" rx="4" fill="#38bdf8" />
+<rect x="206" y="50" width="21" height="21" rx="4" fill="#38bdf8" />
+<rect x="232" y="50" width="21" height="21" rx="4" fill="#2563eb" />
+</g>
+<!-- Три карточки-приложения снизу (Браузер, Документы, Таблицы) -->
+<rect x="96" y="94" width="76" height="54" rx="10" fill="#0d1f3d" stroke="#38bdf8" stroke-width="1.8" />
+<circle cx="134" cy="121" r="14" fill="none" stroke="#00d2ff" stroke-width="3" />
+<circle cx="134" cy="121" r="5" fill="#38bdf8" />
+
+<rect x="192" y="94" width="76" height="54" rx="10" fill="#0d1f3d" stroke="#38bdf8" stroke-width="1.8" />
+<text x="230" y="127" fill="#38bdf8" font-family="sans-serif" font-weight="800" font-size="18" text-anchor="middle">DOC</text>
+
+<rect x="288" y="94" width="76" height="54" rx="10" fill="#0d1f3d" stroke="#38bdf8" stroke-width="1.8" />
+<text x="326" y="127" fill="#34d399" font-family="sans-serif" font-weight="800" font-size="18" text-anchor="middle">XLS</text>
+</svg>
+</div>
+</article>
+
+<!-- 3. Сетевые технологии (Слайд 9) -->
+<article class="type-card" data-category="network">
+<div>
+<div class="type-card-top">
+<span class="type-badge">Networks · Связь</span>
+</div>
+<h3>Сетевые технологии</h3>
+<p>
+Обеспечивают связь между устройствами. Включают проводные (Ethernet, оптоволокно) и беспроводные (Wi-Fi, 5G, Bluetooth) протоколы передачи данных, маршрутизаторы, коммутаторы и межсетевые экраны.
+</p>
+<div class="chip-list">
+<span class="spec-chip">Ethernet и оптоволокно</span>
+<span class="spec-chip">Wi-Fi · 5G · Bluetooth</span>
+<span class="spec-chip">Маршрутизаторы</span>
+<span class="spec-chip">Межсетевые экраны</span>
+</div>
+</div>
+<div class="illustration-box">
+<svg viewBox="0 0 460 175" role="img" aria-label="Сетевые технологии: глобальный цифровой глобус и узлы связи">
+<rect width="460" height="175" fill="#060e1f" />
+<!-- Цифровой глобус -->
+<circle cx="230" cy="88" r="54" fill="rgba(0, 210, 255, 0.12)" stroke="#00d2ff" stroke-width="2" />
+<ellipse cx="230" cy="88" rx="24" ry="54" fill="none" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.3" />
+<ellipse cx="230" cy="88" rx="54" ry="20" fill="none" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.3" />
+<!-- Узлы пользователей вокруг -->
+<g stroke="#00d2ff" stroke-opacity="0.6" stroke-width="1.5">
+<line x1="178" y1="70" x2="112" y2="46" />
+<line x1="178" y1="108" x2="112" y2="132" />
+<line x1="282" y1="70" x2="348" y2="46" />
+<line x1="282" y1="108" x2="348" y2="132" />
+</g>
+<g fill="#0d1f3d" stroke="#00d2ff" stroke-width="2">
+<circle cx="102" cy="43" r="14" />
+<circle cx="102" cy="135" r="14" />
+<circle cx="358" cy="43" r="14" />
+<circle cx="358" cy="135" r="14" />
+</g>
+</svg>
+</div>
+</article>
+
+<!-- 4. Информационные системы и базы данных (Слайд 10) -->
+<article class="type-card" data-category="database">
+<div>
+<div class="type-card-top">
+<span class="type-badge">IS &amp; Databases · Данные</span>
+</div>
+<h3>Информационные системы и базы данных</h3>
+<p>
+Информационные системы собирают и обрабатывают данные для управления процессами. Базы данных надёжно хранят эту информацию и обеспечивают к ней быстрый доступ.
+</p>
+<div class="chip-list">
+<span class="spec-chip">Надёжное хранение</span>
+<span class="spec-chip">Быстрый поиск и доступ</span>
+<span class="spec-chip">Структурирование</span>
+<span class="spec-chip">Управление процессами</span>
+</div>
+</div>
+<div class="illustration-box">
+<svg viewBox="0 0 460 175" role="img" aria-label="База данных и папка с информацией">
+<rect width="460" height="175" fill="#060e1f" />
+<!-- Цилиндр базы данных -->
+<g fill="#123163" stroke="#00d2ff" stroke-width="2">
+<ellipse cx="265" cy="48" rx="46" ry="14" />
+<path d="M219 48 v78 c0 8 20 14 46 14 s46-6 46-14 V48" />
+<path d="M219 74 c0 8 20 14 46 14 s46-6 46-14" fill="none" />
+<path d="M219 100 c0 8 20 14 46 14 s46-6 46-14" fill="none" />
+</g>
+<!-- Папка с документами на переднем плане -->
+<path d="M148 76 h34 l10 12 h52 a8 8 0 0 1 8 8 v44 a8 8 0 0 1-8 8 H148 a8 8 0 0 1-8-8 V84 a8 8 0 0 1 8-8 z" fill="#eab308" fill-opacity="0.9" stroke="#fef08a" stroke-width="1.5" />
+</svg>
+</div>
+</article>
+</div>
+
+<!-- Дополнительные виды ИТ из слайда 6 -->
+<div class="extra-types">
+<div class="mini-type-card">
+<h4>Облачные технологии</h4>
+<p>Дистанционный доступ к вычислительным мощностям, серверам и хранилищам через интернет без привязки к одному устройству.</p>
+</div>
+<div class="mini-type-card">
+<h4>Мультимедиа-технологии</h4>
+<p>Создание, обработка и воспроизведение цифровой графики, звука, анимации и интерактивного видеоконтента.</p>
+</div>
+<div class="mini-type-card">
+<h4>ИИ и защита информации</h4>
+<p>Интеллектуальный анализ данных, машинное обучение, шифрование и защита информационных систем от угроз.</p>
+</div>
+</div>
+</section>
+
+<!-- =====================================================================
+5. КЛЮЧЕВЫЕ ПРОЦЕССЫ РАБОТЫ С ИНФОРМАЦИЕЙ (СЛАЙДЫ 11–13)
+===================================================================== -->
+<section class="section reveal" id="processes">
+<div class="section-head">
+<span class="section-eyebrow">Жизненный цикл данных</span>
+<h2 class="section-title">Обработка, передача и распространение информации</h2>
+<p class="section-subtitle">
+Три последовательных этапа превращают разрозненные факты в полезный результат для пользователей.
+</p>
+</div>
+
+<div class="stages-grid">
+<!-- Обработка информации (Слайд 11) -->
+<article class="stage-card">
+<div style="display:flex;align-items:center;gap:12px;">
+<span class="stage-num">01</span>
+<h3>Обработка информации</h3>
+</div>
+<p>
+Преобразование исходных данных в полезную информацию. Осуществляется с помощью алгоритмов, вычислений, инструментов бизнес-аналитики (BI), систем искусственного интеллекта (ИИ) и машинного обучения.
+</p>
+<div class="illustration-box">
+<svg viewBox="0 0 340 155" role="img" aria-label="Аналитика и обработка данных">
+<rect width="340" height="155" fill="#060e1f" />
+<rect x="44" y="102" width="22" height="30" rx="3" fill="#38bdf8" />
+<rect x="76" y="86" width="22" height="46" rx="3" fill="#2563eb" />
+<rect x="108" y="68" width="22" height="64" rx="3" fill="#10b981" />
+<rect x="140" y="54" width="22" height="78" rx="3" fill="#a855f7" />
+<rect x="172" y="40" width="22" height="92" rx="3" fill="#f59e0b" />
+<rect x="204" y="26" width="22" height="106" rx="3" fill="#00d2ff" />
+<!-- Лупа аналитики -->
+<circle cx="152" cy="74" r="28" fill="rgba(0, 210, 255, 0.12)" stroke="#f8fafc" stroke-width="3.5" />
+<line x1="173" y1="95" x2="198" y2="120" stroke="#f8fafc" stroke-width="5" stroke-linecap="round" />
+</svg>
+</div>
+</article>
+
+<!-- Передача информации (Слайд 12) -->
+<article class="stage-card">
+<div style="display:flex;align-items:center;gap:12px;">
+<span class="stage-num">02</span>
+<h3>Передача информации</h3>
+</div>
+<p>
+Процесс перемещения данных от источника к приёмнику. Реализуется через локальные и глобальные сети, защищённые каналы связи (VPN), протоколы шифрования и потоковую передачу в реальном времени.
+</p>
+<div class="illustration-box">
+<svg viewBox="0 0 340 155" role="img" aria-label="Беспроводная передача данных и роутер">
+<rect width="340" height="155" fill="#060e1f" />
+<!-- Волны Wi-Fi -->
+<path d="M136 52 a50 50 0 0 1 68 0" fill="none" stroke="#00d2ff" stroke-width="3" stroke-linecap="round" />
+<path d="M148 64 a34 34 0 0 1 44 0" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" />
+<circle cx="170" cy="76" r="4.5" fill="#00d2ff" />
+<!-- Антенны и корпус роутера -->
+<line x1="118" y1="104" x2="112" y2="68" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round" />
+<line x1="222" y1="104" x2="228" y2="68" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round" />
+<rect x="88" y="102" width="164" height="24" rx="8" fill="#0f2344" stroke="#00d2ff" stroke-width="2" />
+<line x1="102" y1="120" x2="238" y2="120" stroke="#00d2ff" stroke-width="2" />
+</svg>
+</div>
+</article>
+
+<!-- Распространение информации (Слайд 13) -->
+<article class="stage-card">
+<div style="display:flex;align-items:center;gap:12px;">
+<span class="stage-num">03</span>
+<h3>Распространение информации</h3>
+</div>
+<p>
+Доставка обработанной информации конечному потребителю или широкой аудитории. Каналами служат веб-сайты, социальные сети, электронная почта, мессенджеры, облачные хранилища и публичные API.
+</p>
+<div class="illustration-box">
+<svg viewBox="0 0 340 155" role="img" aria-label="Цифровые каналы распространения контента">
+<rect width="340" height="155" fill="#060e1f" />
+<g stroke="#38bdf8" stroke-opacity="0.4" stroke-width="1.5">
+<line x1="170" y1="78" x2="92" y2="44" />
+<line x1="170" y1="78" x2="248" y2="44" />
+<line x1="170" y1="78" x2="92" y2="114" />
+<line x1="170" y1="78" x2="248" y2="114" />
+</g>
+<circle cx="170" cy="78" r="22" fill="#0d1f3d" stroke="#00d2ff" stroke-width="2.2" />
+<text x="170" y="83" fill="#00d2ff" font-family="sans-serif" font-weight="800" font-size="11" text-anchor="middle">API</text>
+<rect x="64" y="30" width="56" height="26" rx="7" fill="#0d1f3d" stroke="#38bdf8" />
+<text x="92" y="47" fill="#e2e8f0" font-family="sans-serif" font-size="11" font-weight="700" text-anchor="middle">WEB</text>
+<rect x="220" y="30" width="56" height="26" rx="7" fill="#0d1f3d" stroke="#38bdf8" />
+<text x="248" y="47" fill="#e2e8f0" font-family="sans-serif" font-size="11" font-weight="700" text-anchor="middle">MAIL</text>
+<rect x="64" y="100" width="56" height="26" rx="7" fill="#0d1f3d" stroke="#38bdf8" />
+<text x="92" y="117" fill="#e2e8f0" font-family="sans-serif" font-size="11" font-weight="700" text-anchor="middle">CHAT</text>
+<rect x="220" y="100" width="56" height="26" rx="7" fill="#0d1f3d" stroke="#38bdf8" />
+<text x="248" y="117" fill="#e2e8f0" font-family="sans-serif" font-size="11" font-weight="700" text-anchor="middle">MEDIA</text>
+</svg>
+</div>
+</article>
+</div>
+</section>
+
+<!-- =====================================================================
+6. ЗНАЧЕНИЕ В СОВРЕМЕННОМ МИРЕ И ВЫВОД (СЛАЙДЫ 14 И 15)
+===================================================================== -->
+<section class="section reveal" id="conclusion">
+<div class="summary-grid">
+<div class="summary-card">
+<span class="section-eyebrow">Роль в обществе</span>
+<h3>Значение ИТ в современном мире</h3>
+<p>
+Основа цифровой экономики и глобального общения. Информационные технологии автоматизируют труд, ускоряют принятие решений и объединяют людей, устройства и сервисы в единую мировую сеть.
+</p>
+<ul class="summary-points">
+<li>Формируют фундамент современной цифровой экономики</li>
+<li>Автоматизируют производство, логистику и повседневные задачи</li>
+<li>Объединяют миллиарды пользователей и устройств в реальном времени</li>
+</ul>
+</div>
+
+<div class="summary-card">
+<span class="section-eyebrow">Итог</span>
+<h3>Главный вывод</h3>
+<p>
+Информационные технологии превратились из вспомогательного инструмента в фундаментальную среду обитания, где <strong>информация стала главным ресурсом</strong>, определяющим развитие общества, бизнеса и каждого человека.
+</p>
+<ul class="summary-points">
+<li>Владение ИТ-инструментами стало базовой компетенцией XXI века</li>
+<li>Качественные данные и скорость их обработки определяют успех проектов</li>
+<li>Дальнейшее развитие связано с ИИ, облаками и кибербезопасностью</li>
+</ul>
+</div>
+</div>
+</section>
+
+</main>
+
+<!-- =======================================================================
+ПОДВАЛ (БЕЗ АВТОРОВ)
+======================================================================= -->
+<footer class="site-footer">
+<div class="container">
+<div class="footer-inner">
+<span>Общие сведения об информационных технологиях · Справочный обзор</span>
+<a href="#top" class="back-top">Наверх ↑</a>
+</div>
+</div>
+</footer>
+</div>
+
+<script>
+(function () {
+'use strict';
+
+/* 1. Полоса прогресса прокрутки */
+const progressBar = document.getElementById('progressBar');
+function updateProgress() {
+const scrollTop = window.scrollY || document.documentElement.scrollTop;
+const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100)) : 0;
+progressBar.style.width = pct + '%';
+}
+window.addEventListener('scroll', updateProgress, { passive: true });
+updateProgress();
+
+/* 2. Плавное появление секций */
+const reveals = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+const observer = new IntersectionObserver((entries, obs) => {
+entries.forEach((entry) => {
+if (entry.isIntersecting) {
+entry.target.classList.add('visible');
+obs.unobserve(entry.target);
+}
+});
+}, { threshold: 0.1 });
+reveals.forEach((el) => observer.observe(el));
+} else {
+reveals.forEach((el) => el.classList.add('visible'));
+}
+
+/* 3. Интерактивный фильтр видов ИТ */
+const filterBtns = document.querySelectorAll('.filter-btn');
+const typeCards = document.querySelectorAll('.type-card');
+filterBtns.forEach((btn) => {
+btn.addEventListener('click', () => {
+const filter = btn.dataset.filter;
+filterBtns.forEach((b) => b.classList.remove('active'));
+btn.classList.add('active');
+typeCards.forEach((card) => {
+const match = filter === 'all' || card.dataset.category === filter;
+card.classList.toggle('is-hidden', !match);
+});
+});
+});
+
+/* 4. Лёгкий цифровой фон со светящимися узлами сети */
+const canvas = document.getElementById('net-bg-canvas');
+if (!canvas) return;
+const ctx = canvas.getContext('2d');
+if (!ctx) return;
+
+let width = 0;
+let height = 0;
+let nodes = [];
+
+function initNodes() {
+width = canvas.width = window.innerWidth;
+height = canvas.height = window.innerHeight;
+const count = Math.min(55, Math.max(24, Math.floor((width * height) / 28000)));
+nodes = Array.from({ length: count }, () => ({
+x: Math.random() * width,
+y: Math.random() * height,
+vx: (Math.random() - 0.5) * 0.35,
+vy: (Math.random() - 0.5) * 0.35,
+r: 1.4 + Math.random() * 1.6
+}));
+}
+
+initNodes();
+window.addEventListener('resize', initNodes);
+
+function renderNetwork() {
+ctx.clearRect(0, 0, width, height);
+const maxDist = 145;
+
+for (let i = 0; i < nodes.length; i++) {
+const a = nodes[i];
+a.x += a.vx;
+a.y += a.vy;
+if (a.x < 0 || a.x > width) a.vx *= -1;
+if (a.y < 0 || a.y > height) a.vy *= -1;
+
+for (let j = i + 1; j < nodes.length; j++) {
+const b = nodes[j];
+const dx = a.x - b.x;
+const dy = a.y - b.y;
+const dist = Math.hypot(dx, dy);
+if (dist < maxDist) {
+const alpha = (1 - dist / maxDist) * 0.18;
+ctx.strokeStyle = `rgba(56, 189, 248, ${alpha.toFixed(3)})`;
+ctx.lineWidth = 1;
+ctx.beginPath();
+ctx.moveTo(a.x, a.y);
+ctx.lineTo(b.x, b.y);
+ctx.stroke();
+}
+}
+
+ctx.fillStyle = 'rgba(0, 210, 255, 0.55)';
+ctx.beginPath();
+ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+ctx.fill();
+}
+
+requestAnimationFrame(renderNetwork);
+}
+
+requestAnimationFrame(renderNetwork);
+})();
+</script>
+</body>
+</html>
